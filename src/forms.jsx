@@ -173,7 +173,7 @@ function JobDialog({ job, onClose }) {
     <dialog ref={dialog} className="job-dialog" aria-labelledby="job-dialog-heading" onClose={onClose} onClick={event => {
       if (event.target === dialog.current) dialog.current.close()
     }}>
-      <div className="dialog-content">
+      <div className={applying ? 'dialog-content' : 'dialog-content job-dialog-details'}>
         <button type="button" className="icon-button dialog-close" aria-label="Cerrar convocatoria" onClick={() => dialog.current.close()}><X size={22} /></button>
         <Eyebrow>Convocatoria de ejemplo</Eyebrow>
         <h2 id="job-dialog-heading" ref={heading} tabIndex={-1}>{applying ? 'Simular postulación' : job.title}</h2>
@@ -197,11 +197,23 @@ function JobDialog({ job, onClose }) {
           </>
         ) : (
           <>
-            <JobMeta job={job} />
-            <p>{job.description}</p>
-            <h3>Requisitos referenciales</h3>
-            <ul className="job-requirements">{job.requirements.map(requirement => <li key={requirement}>{requirement}</li>)}</ul>
-            <button type="button" className="button button-navy" onClick={() => setApplying(true)}>Postular</button>
+            <section className="job-detail" aria-label="Detalle del puesto" tabIndex={0}>
+              <JobMeta job={job} />
+              <p>{job.description}</p>
+              <div className="job-detail-columns">
+                <div>
+                  <h3>Responsabilidades</h3>
+                  <ul>{job.responsibilities.map(responsibility => <li key={responsibility}>{responsibility}</li>)}</ul>
+                </div>
+                <div>
+                  <h3>Requisitos referenciales</h3>
+                  <ul>{job.requirements.map(requirement => <li key={requirement}>{requirement}</li>)}</ul>
+                </div>
+              </div>
+            </section>
+            <div className="job-detail-actions">
+              <button type="button" className="button button-navy" onClick={() => setApplying(true)}>Postular</button>
+            </div>
           </>
         )}
       </div>
